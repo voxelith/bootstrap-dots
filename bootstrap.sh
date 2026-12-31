@@ -11,6 +11,7 @@ components=(
     zsh  "Zsh shell and prompt" on
     nvim "Neovim"            on
     grub "Boot menu theme"   "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
+    godot "Godot editor theme" "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
 )
 
 need() { rpm -q "$@" >/dev/null || sudo zypper --non-interactive install --no-recommends "$@"; }
