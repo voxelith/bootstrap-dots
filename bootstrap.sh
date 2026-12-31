@@ -8,6 +8,7 @@ set -euo pipefail
 components=(
     hypr "Hyprland desktop"  "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
     nvim "Neovim"            on
+    grub "Boot menu theme"   "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
 )
 
 need() { rpm -q "$@" >/dev/null || sudo zypper --non-interactive install --no-recommends "$@"; }
