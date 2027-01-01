@@ -8,6 +8,7 @@ set -euo pipefail
 # name, description, ticked by default
 components=(
     hypr "Hyprland desktop"  "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
+    theme "Theme editor"     "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
     zsh  "Zsh shell and prompt" on
     nvim "Neovim"            on
     blender "Blender and its theme" "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
@@ -77,7 +78,6 @@ export DOT_BOOTSTRAP=1 # tells it not to run the setup by itself
 for name in $picked; do
     [ -x "$HOME/bin/dot-$name-config" ] || continue
     [ -z "$(git --git-dir="$HOME/.dotfiles/$name" config dots.configured)" ] || continue
-    look # in the theme that was just chosen
     "$HOME/bin/dot-$name-config" || { echo "Using the defaults for $name. To choose, run dot-$name-config."; continue; }
     git --git-dir="$HOME/.dotfiles/$name" config dots.configured true
 done
