@@ -8,6 +8,7 @@ set -euo pipefail
 # name, description, ticked by default
 components=(
     hypr "Hyprland desktop"  "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
+    theme "Theme editor"     "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
     zsh  "Zsh shell and prompt" on
     nvim "Neovim"            on
     grub "Boot menu theme"   "$([ -n "${WSL_DISTRO_NAME:-}" ] && echo off || echo on)"
